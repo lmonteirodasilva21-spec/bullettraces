@@ -1,0 +1,13 @@
+name: compilar
+on: [push, workflow_dispatch]
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: unzip -o BulletTraces-AML.zip -d src
+      - run: cd src && $ANDROID_NDK_LATEST_HOME/ndk-build NDK_PROJECT_PATH=. APP_BUILD_SCRIPT=Android.mk NDK_APPLICATION_MK=Application.mk
+      - uses: actions/upload-artifact@v4
+        with:
+          name: BulletTraces64
+          path: src/libs/arm64-v8a/libBulletTraces64.so
